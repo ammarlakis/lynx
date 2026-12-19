@@ -1,8 +1,14 @@
+<img align="right" src="docs/assets/lynx.png" alt="LYNX cat icon" width="104">
+
 # LYNX
 
 Explore how a cat moves and sounds, frame by frame. LYNX runs on your computer and displays a video alongside estimated body posture, tail direction, and a timeline of possible meows. Switch between English and Arabic at any time.
 
 Select a call to inspect its pitch, duration and pauses. **Why this caption?** shows the evidence behind the suggested wording. The subtitles are imagined dialogue. LYNX cannot tell you what a cat actually wants or diagnose illness.
+
+![LYNX tracking a cat’s face alongside its acoustic timeline and the three model votes for a meow](docs/assets/interface.png)
+
+<sub>Video frame from [Orange Cat Meowing](https://www.youtube.com/watch?v=6Il_1g3vEss) by Flexible_Chaos ([CC BY](https://support.google.com/youtube/answer/2797468)), shown with LYNX tracking and captions.</sub>
 
 ## Quick start
 
