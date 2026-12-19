@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" stroke="#284553" stroke-width=".8"/>
+    </pattern>
+    <radialGradient id="light">
+      <stop stop-color="#103947"/><stop offset="1" stop-color="#08151e"/>
+    </radialGradient>
+    <g id="half" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#0c2532" stroke="#72e2ef" stroke-width="2"
+        d="M300 176 225 185 128 102 121 201 137 264 100 336 119 388 177 441 255 480 300 488"/>
+      <path stroke="#37798c" stroke-width="1.4"
+        d="M300 176 249 252 225 185 137 264 128 102 182 229 121 201M100 336 170 282 137 264 249 252 300 306 225 185M249 252 170 282 177 441 207 372 100 336M119 388 207 372 249 252 272 331 170 282M300 306 272 331 300 390M177 441 252 427 207 372 272 331 252 427 255 480 300 439M300 488V176"/>
+      <path stroke="#72e2ef" stroke-width="2" d="M170 282Q230 261 272 331Q194 349 170 282ZM300 439Q275 457 252 427L300 404M137 264 182 229 225 185"/>
+      <path fill="#72e2ef" fill-opacity=".12" d="M170 282Q230 261 272 331Q194 349 170 282Z"/>
+      <path fill="#ffc570" d="M219 288Q209 307 219 329Q229 307 219 288M300 404 276 383 300 386"/>
+      <path stroke="#5d9fae" d="M236 391 61 372M230 403 50 409M235 416 79 450"/>
+      <g fill="#08151e" stroke="#72e2ef" stroke-width="2">
+        <circle cx="128" cy="102" r="5"/><circle cx="137" cy="264" r="4"/>
+        <circle cx="225" cy="185" r="4"/><circle cx="249" cy="252" r="4"/>
+        <circle cx="100" cy="336" r="4"/><circle cx="170" cy="282" r="5"/>
+        <circle cx="272" cy="331" r="5"/><circle cx="207" cy="372" r="4"/>
+        <circle cx="177" cy="441" r="4"/><circle cx="252" cy="427" r="4"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="600" height="600" fill="url(#light)"/>
+  <rect width="600" height="600" fill="url(#grid)"/>
+  <circle cx="300" cy="300" r="249" stroke="#356175" stroke-dasharray="2 7"/>
+  <path stroke="#72e2ef" d="M61 133V91H103M497 91H539V133M61 467V509H103M497 509H539V467"/>
+  <use href="#half"/><use href="#half" transform="translate(600) scale(-1 1)"/>
+</svg>

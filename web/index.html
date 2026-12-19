@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LYNX / Feline behaviour</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <svg
+        viewBox="0 0 60 60"
+        fill="none"
+        stroke-width="3"
+        stroke-linejoin="round"
+      >
+        <path
+          stroke="#74e8fa"
+          d="M30 56 8 39 3 4 20 17 30 14 40 17 57 4 52 39Z"
+        />
+        <path stroke="white" d="M9 19 20 30 26 42 30 45 34 42 40 30 51 19" />
+        <path stroke="#ffc46a" d="M12 32 20 33M48 32 40 33" />
+      </svg>
+      <b>LYNX</b
+      ><span
+        id="brand"
+        data-t="Feline behaviour analysis|تحليل سلوك القطط"
+      ></span>
+      <aside>
+        <span class="online" data-t="Local processing|معالجة محلية"></span
+        ><button id="lang">العربية</button>
+      </aside>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <figure>
+            <img alt="" src="atlas.svg" /><span
+              class="tag"
+              data-t="Illustration|رسم توضيحي"
+            ></span
+            ><span class="tag">XY / 02</span>
+          </figure>
+          <article>
+            <small data-t="VIDEO ANALYSIS|تحليل الفيديو"></small>
+            <h1 data-t="Read the signals.|اقرأ إشارات قطتك"></h1>
+            <p
+              id="features"
+              data-t="Compare posture, tail movement and the sound of each meow. Face tracking is off.|قارن وضعية الجسم وحركة الذيل بصوت كل مواء. تتبّع الوجه متوقف."
+            ></p>
+            <small
+              id="votingMode"
+              hidden
+              data-t="Experimental · Three audio models + visual cues|تجريبي · ثلاثة نماذج صوتية مع إشارات مرئية"
+            ></small>
+            <div id="drop">
+              <input
+                type="file"
+                id="file"
+                hidden
+                accept="video/*,.mkv,.avi,.mov,.webm,.m4v"
+              />
+              <svg
+                width="37"
+                height="37"
+                viewBox="0 0 32 32"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.6"
+              >
+                <path d="M5 19v8h22v-8M16 21V4m-7 7 7-7 7 7" />
+              </svg>
+              <strong
+                data-t="Drop a cat video here|أفلت فيديو قطتك هنا"
+              ></strong>
+              <button
+                class="primary"
+                id="browse"
+                data-t="Choose video|اختر فيديو"
+              ></button>
+              <em
+                data-t="Up to 10 min · 1 GiB · MP4, MOV, WebM and more|حتى ١٠ دقائق و١ غيغابايت · MP4 وMOV وWebM وغيرها"
+              ></em>
+            </div>
+            <div hidden id="working" aria-live="polite">
+              <small id="pct"></small>
+              <h2 id="stage"></h2>
+              <progress max="100" value="0"></progress>
+              <p id="uploadName"></p>
+              <button id="cancel" data-t="Cancel|إلغاء"></button>
+            </div>
+            <div role="alert" id="error"></div>
+            <p
+              class="hint"
+              data-t="For best results, keep one cat in frame with her face and paws visible. Files stay on this computer.|لأفضل نتيجة صوّر قطة واحدة مع إظهار الوجه والكفوف. تبقى الملفات على هذا الجهاز."
+            ></p>
+          </article>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <div class="bar">
+          <span id="filename"></span><span class="mono" id="meta"></span>
+          <aside>
+            <button
+              class="primary"
+              id="export"
+              data-t="Export video|تصدير الفيديو"
+            ></button>
+            <button id="save" data-t="Export JSON|تصدير JSON"></button>
+            <button id="reset" data-t="New video|فيديو جديد"></button>
+          </aside>
+        </div>
+        <dialog id="movie" aria-labelledby="movieTitle">
+          <small>LYNX / MP4</small>
+          <h2
+            id="movieTitle"
+            data-t="Export full analysis|تصدير التحليل الكامل"
+          ></h2>
+          <p
+            data-t="The complete clip at normal speed with automatic tracking, body cues, audio analysis and suggested dialogue. Original sound is included when available.|المقطع كاملًا بسرعته الأصلية مع التتبّع التلقائي ووضعية الجسم وتحليل الصوت والحوار المقترح. يُضاف الصوت الأصلي عند توفره."
+          ></p>
+          <label for="outputLang" data-t="Video language|لغة الفيديو"></label>
+          <select id="outputLang">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+          <div class="format">1920 × 1080 / 30 fps / H.264</div>
+          <progress id="renderProgress" hidden max="100" value="0"></progress>
+          <div id="message" aria-live="polite"></div>
+          <div class="actions">
+            <button id="dismiss" data-t="Close|إغلاق"></button>
+            <button
+              id="stop"
+              hidden
+              data-t="Cancel export|إلغاء التصدير"
+            ></button>
+            <button
+              class="primary"
+              id="start"
+              data-t="Render MP4|إنشاء الفيديو"
+            ></button>
+            <a
+              class="primary"
+              hidden
+              id="download"
+              data-t="Download MP4|تنزيل الفيديو"
+            ></a>
+          </div>
+        </dialog>
+        <div class="desk">
+          <section id="source" class="tile">
+            <video playsinline preload="auto"></video
+            ><canvas id="marks"></canvas>
+            <div class="top">
+              <small data-t="Source|الفيديو"></small><small id="clock"></small>
+            </div>
+            <div id="caption" hidden>
+              <small id="captionKind"></small><strong></strong
+              ><span id="captionCues"></span>
+            </div>
+          </section>
+          <section class="tile" id="analysis">
+            <canvas id="mesh" width="700" height="622"></canvas>
+            <div class="top">
+              <small id="track"></small><button id="mode"></button>
+            </div>
+            <div id="modelnote"></div>
+          </section>
+          <section class="tile details">
+            <small data-t="Estimated state|الحالة التقديرية"></small>
+            <h2 id="state"></h2>
+            <div id="facts"></div>
+            <em id="evidence"></em>
+          </section>
+          <section class="tile sounds">
+            <div class="bar">
+              <strong data-t="Acoustic analysis|تحليل الصوت"></strong
+              ><small id="hits"></small
+              ><button
+                id="goWhy"
+                data-t="Why this caption?|لماذا هذا التعليق؟"
+              ></button>
+              <aside><span class="mono" id="pitch"></span></aside>
+            </div>
+            <div id="scope">
+              <canvas id="plot" width="1550" height="194"></canvas><i></i
+              ><span>2.4 kHz</span>
+            </div>
+          </section>
+        </div>
+        <nav>
+          <div>
+            <button id="back" title="Previous frame">−1f</button
+            ><button id="play" class="primary"></button
+            ><button id="next" title="Next frame">+1f</button
+            ><select id="speed" aria-label="Speed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option selected value="1">1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            max="1"
+            step=".001"
+            value="0"
+            aria-label="Timeline"
+          />
+          <div>
+            <button id="loop" data-t="Loop call|تكرار المواء"></button
+            ><button
+              id="cc"
+              aria-pressed="true"
+              data-t="Dialogue|الحوار"
+            ></button
+            ><button id="expand" title="Fullscreen">⛶</button>
+          </div>
+        </nav>
+        <div id="events" dir="ltr"></div>
+        <section id="why" hidden>
+          <section id="voting" hidden aria-labelledby="voteTitle">
+            <div class="result">
+              <small
+                id="voteTitle"
+                data-t="Combined reading|القراءة المشتركة"
+              ></small>
+              <h3 id="voteResult"></h3>
+              <div id="voteMatch"></div>
+            </div>
+            <div>
+              <small
+                data-t="Closest recording context|أقرب سياق للتسجيل"
+              ></small>
+              <div id="ballots"></div>
+            </div>
+            <div>
+              <small
+                data-t="Visible during this call|ما ظهر أثناء هذا النداء"
+              ></small>
+              <div id="signals"></div>
+            </div>
+            <details>
+              <summary
+                data-t="How the votes affect this reading|كيف يؤثر التصويت في هذه القراءة؟"
+              ></summary>
+              <p
+                data-t="Each model compares the same sound with three CatMeows recording situations. Agreement can reflect shared errors. A match cannot establish hunger, loneliness or what is happening off camera.|يقارن كل نموذج الصوت نفسه بثلاثة سياقات من تسجيلات CatMeows. قد تخطئ النماذج معًا. ولا يثبت التطابق الجوع أو الشعور بالوحدة أو ما يحدث خارج الصورة."
+              ></p>
+              <p
+                data-t="Possible contact needs a clear call and two samples of an open mouth facing the camera during the sound. A split of two to one also needs upright ears with open eyes, a steady frontal view with open eyes across three jaw samples, a tail pointing up, walking or a steady upright stance. Sideways ears, a low posture or a downward tail call for caution. Three different votes leave the reading uncertain. A dash means insufficient evidence.|يتطلب ترجيح التواصل صوتًا واضحًا وعينتين لفم مفتوح باتجاه الكاميرا أثناء الصوت. عند اتفاق نموذجين فقط نحتاج أيضًا إلى أذنين منتصبتين وعينين مفتوحتين أو مواجهة ثابتة بعينين مفتوحتين خلال ثلاث عينات لفتح الفم أو ذيل متجه لأعلى أو مشي أو وضعية مستقرة منتصبة. نستبعد الحوار عند اتجاه الأذنين جانبًا أو انخفاض الجسم أو اتجاه الذيل لأسفل. إذا اختلفت الأصوات الثلاثة يبقى التفسير غير مؤكد. تعني الشرطة أن الأدلة غير كافية."
+              ></p>
+            </details>
+          </section>
+          <div class="curve">
+            <small id="callID"></small>
+            <h3 id="pitchRange"></h3>
+            <canvas
+              id="contour"
+              width="640"
+              height="140"
+              aria-labelledby="callID pitchRange"
+            ></canvas>
+            <div id="delta"></div>
+          </div>
+          <div id="observations">
+            <div class="scoreTitle">
+              <small data-t="Sound evidence|الأدلة الصوتية"></small>
+              <span data-t="Threshold|العتبة"></span>
+            </div>
+            <div id="levels"></div>
+            <div id="contrast"></div>
+          </div>
+          <div class="reading">
+            <small data-t="Why this caption?|لماذا هذا التعليق؟"></small>
+            <h3 id="wording"></h3>
+            <div id="cues"></div>
+            <p id="reason"></p>
+            <details>
+              <summary data-t="Show decision rules|عرض قواعد التفسير"></summary>
+              <p
+                data-t="The call score is the strongest nearby YAMNet meow or caterwaul score. It ranges from 0 to 1 and does not measure certainty about meaning. Band contrast compares the peak signal from 280 to 1200 Hz with the 25th percentile across the clip. A mouth match needs at least two clear samples of an open mouth during the sound. Scores below 0.18, speech above 0.70 or music above 0.65 disable imagined dialogue.|درجة المواء هي أعلى درجة قريبة للمواء أو العواء من نموذج YAMNet، وتتراوح بين صفر وواحد ولا تقيس الثقة بالمعنى. نقارن ذروة شدة الصوت بين ٢٨٠ و١٢٠٠ هرتز بالمئين الخامس والعشرين لشدة الصوت في المقطع. تتطلب مطابقة الفم عينتين واضحتين على الأقل لفم مفتوح خلال الصوت. نوقف الحوار التخيلي إذا قلّت درجة المواء عن ٠٫١٨ أو تجاوزت درجة الكلام ٠٫٧٠ أو الموسيقى ٠٫٦٥."
+              ></p>
+              <p
+                data-t="A dashed gold line shows a tentative direction and is excluded from call interpretation. A solid gold line marks an estimated tail direction from the tail base along the cat’s outline. It needs a second similar observation within 0.55 s. A cyan line follows the tail by motion for up to 0.55 s and does not count as another independent sighting. Up means up in the image. From above, a trailing tail may also look raised. A possible greeting requires movement on foot, apparent approach, at least three tail observations mostly pointing up before the calls, and a face still oriented toward the camera during a pause.|لا يدخل تقدير الخط الذهبي المتقطع في تفسير المواء. يمثّل الخط الذهبي المتصل اتجاهًا تقديريًا من قاعدة الذيل على امتداد محيط القطة. نحتاج إلى رصد مماثل خلال ٠٫٥٥ ثانية. يتتبّع الخط السماوي الذيل بالحركة لمدة لا تتجاوز ٠٫٥٥ ثانية ولا يُحسب رصدًا مستقلًا. الاتجاه لأعلى في الصورة لا يثبت ارتفاع الذيل، خصوصًا عند التصوير من فوق. لترجيح التحية نحتاج إلى حركة على الأقدام واقتراب ظاهر وثلاث عينات على الأقل للذيل يتجه معظمها لأعلى قبل المواء، مع استمرار مواجهة الكاميرا خلال الوقفة."
+              ></p>
+              <p
+                data-t="A sequence groups calls less than six seconds apart, measured from the end of one to the start of the next. Similar gaps differ by at most 20% of the shortest gap. Facing forward in at least half the samples during a pause supports continued engagement. Motion and a 45% increase in apparent size before a call can suggest approach. Zoom can mimic it. These are working assumptions.|نجمع النداءات إذا كان الفاصل بين نهاية أحدها وبداية التالي أقل من ست ثوانٍ. تتشابه الفواصل إذا لم يتجاوز الفرق بينها ٢٠٪ من أقصرها. مواجهة الكاميرا في نصف عينات الوقفة على الأقل قد تشير إلى استمرار التفاعل. قد توحي الحركة وزيادة الحجم الظاهر بنسبة ٤٥٪ قبل النداء بالاقتراب، وقد يكون السبب تقريب الصورة. هذه افتراضات تقديرية."
+              ></p>
+              <p
+                data-t="A possible contact call requires sound with at least two front-facing, open-mouth samples and no other detected cat during the call. Front-facing means the nose is within 20% of the eye spacing from the midpoint along the eye line. A second such call in under six seconds is marked as a repeat. These are LYNX heuristics. Neither the listener nor the request is known.|نفترض احتمال التواصل عند تزامن الصوت مع عينتين على الأقل لفم مفتوح ووجه أمامي دون رصد قطة أخرى أثناء النداء. نعد الوجه أماميًا إذا كان انحراف الأنف عن منتصف خط العينين أقل من ٢٠٪ من المسافة بينهما. نعد النداء المماثل خلال أقل من ست ثوانٍ تكرارًا. هذه قواعد تقديرية ولا تحدد المخاطَب أو الطلب."
+              ></p>
+              <p
+                data-t="Dots show periodic pitch estimates every 20 ms. Gaps are rejected windows. We require 45% coverage and two estimates per third. A change of at least one semitone between early and late medians marks a rise or fall. Opposite shifts of at least one semitone on each side of the middle mark a bend. Smaller changes count as near level. Pitch shapes the delivery only. Duration never assigns a specific message.|تمثل النقاط تقديرات النغمة كل ٢٠ ملّي ثانية والفجوات عينات مستبعدة. نحتاج تغطية ٤٥٪ وتقديرين في كل ثلث. فرق نصف بُعد موسيقي على الأقل بين وسيط الثلث الأول والأخير يعني صعودًا أو هبوطًا. حركتان متعاكستان بهذه القيمة حول الوسط تعنيان انعطافًا. التغيرات الأصغر شبه ثابتة. النغمة توجّه طريقة الإلقاء فقط والمدة لا تحدد معنى بعينه."
+              ></p>
+            </details>
+          </div>
+          <section id="sequence" hidden>
+            <div class="pattern">
+              <small id="rhythm"></small>
+              <h3 id="sequenceTitle"></h3>
+              <div id="cadence" dir="ltr"></div>
+              <details>
+                <summary data-t="Why this pattern?|لماذا هذا النمط؟"></summary>
+                <p id="sequenceReason"></p>
+                <p id="sequenceNote"></p>
+              </details>
+            </div>
+            <table id="bodyContext"></table>
+          </section>
+        </section>
+        <section id="summary" class="tile" aria-labelledby="coverageTitle">
+          <div class="coverageHeader">
+            <strong
+              id="coverageTitle"
+              data-t="Tracking coverage|تغطية التتبّع"
+            ></strong>
+            <small id="sampleCount"></small>
+            <span id="matches"></span>
+          </div>
+          <div id="coverage">
+            <div id="axis" dir="ltr" aria-hidden="true"></div>
+            <div id="lanes"></div>
+            <div id="scrub" dir="ltr">
+              <input
+                id="coverageSeek"
+                type="range"
+                min="0"
+                max="1"
+                step="0.001"
+                value="0"
+                aria-labelledby="coverageTitle"
+              />
+              <i id="playhead"></i>
+              <span id="probe" hidden><b></b></span>
+            </div>
+          </div>
+        </section>
+        <details>
+          <summary
+            data-t="How to read this analysis|كيف تقرأ التحليل"
+          ></summary>
+          <p
+            data-t="Select a time on the coverage chart to inspect that frame. Each row shows the share of samples with a reading. Dark gaps mean no reading was available. Leg track requires all three joints of at least one leg. Leg estimates show the violet upper-leg regions. Dashed gold marks tentative tail estimates.|اختر وقتًا على مخطط التغطية لفحص الإطار. يعرض كل صف نسبة العينات التي توفرت فيها قراءة. تعني الفجوات الداكنة غياب القراءة. يتطلب تتبّع الأرجل ظهور ثلاث نقاط مفصلية لرجل واحدة على الأقل. يشير تقدير مواضع الأرجل إلى الدوائر البنفسجية أعلى الأرجل، ويشير الخط الذهبي المتقطّع إلى تقديرات الذيل الأولية."
+          ></p>
+          <p
+            data-t="Violet rings show likely upper-leg areas under the coat, based on the head, spine and body outline. A dashed gold line estimates the tail from the rump, fur colour, outline and motion across frames. These estimates do not affect the suggested dialogue. The skeleton stays on the video during face close-ups. Green lines show estimates from the body outline or nearby frames. Short crossbars show torso width. Missing legs stay blank when there is too little evidence.|تشير الدوائر البنفسجية إلى مناطق أعلى الأرجل المحتملة تحت الفراء استنادًا إلى الرأس والعمود الفقري وحدود الجسم. يقدّر الخط الذهبي المتقطع اتجاه الذيل من موضع العجز ولون الفراء وحدود الجسم والحركة بين الإطارات. لا تؤثر هذه التقديرات في الحوار المقترح. يبقى الهيكل على الفيديو عند تكبير الوجه. تُظهر الخطوط الخضراء مواضع تقديرية من حدود الجسم أو الإطارات المجاورة. تشير الخطوط العرضية إلى عرض الجذع. لا تُرسم الأرجل عند غياب الأدلة الكافية."
+          ></p>
+          <p
+            data-t="LYNX checks how texture and colour move between frames. Motion-assisted faces use fresh facial points. Tracked joints are short estimates lasting up to 0.28 s. Walking requires changing front paw positions relative to one another. The face view interpolates sampled landmarks. Ear angles are measured from vertical after any quarter-turn correction. Ear values follow screen order from left to right. Eye tilt is relative to horizontal. Pose uses visible joints. Motion includes camera movement. Only one main cat is followed at a time and the subject can change.|يتتبع التطبيق حركة الألوان والملمس بين الإطارات. تُقاس ملامح الوجه من جديد عند الاستعانة بالحركة. يستمرّ تقدير المفاصل بالحركة حتى ٠٫٢٨ ثانية. يتطلّب ترجيح المشي تغيّر موضع الكفّين الأماميتين إحداهما بالنسبة للأخرى. يعرض نموذج الوجه نقاطًا مقدّرة بين العينات. تُقاس زوايا الأذنين من المحور الرأسي بعد تصحيح دوران الصورة عند الحاجة. تُعرض القيم من يسار الشاشة إلى يمينها. يُقاس ميل العينين من المحور الأفقي. تعتمد وضعية الجسم على المفاصل الظاهرة وقد تشمل الحركة اهتزاز الكاميرا. يتابع التطبيق قطة رئيسية واحدة وقد يتغير الهدف."
+          ></p>
+          <p
+            data-t="Markers indicate possible meows. A mouth match needs two clear open-mouth samples during the sound. Audio-only candidates may include speech or background sounds. Pitch is estimated from repeating patterns in the audio. The strongest frequency can be a harmonic. Suggested lines are fictional. Mood is a guess, not a medical assessment.|تشير العلامات إلى مواء محتمل. تتطلب مطابقة الفم عينتين واضحتين لفم مفتوح أثناء الصوت. قد تتضمن النتائج الصوتية كلامًا أو ضجيجًا. تُقدّر النغمة من تكرار الموجة الصوتية، وقد يكون التردد الأقوى أحد التوافقيات. الحوار تخيلي والمزاج تقديري، ولا يُعد التحليل تقييمًا طبيًا."
+          ></p>
+        </details>
+      </section>
+      <footer>
+        <span
+          data-t="Model estimates only · No veterinary advice|تقديرات آلية فقط · لا تُعد نصيحة بيطرية"
+        ></span
+        ><span
+          data-t="Temporary files expire after two hours|تُحذف الملفات المؤقتة بعد ساعتين"
+        ></span>
+      </footer>
+    </main>
+  </body>
+</html>
