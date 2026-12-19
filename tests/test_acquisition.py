@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from acquisition import associate, unrotate
-from limbs import profile_tail
-from skeleton import anchored_torso, coat_mask, skeleton_points, torso
+from lynx.acquisition import associate, unrotate
+from lynx.limbs import profile_tail
+from lynx.skeleton import anchored_torso, coat_mask, skeleton_points, torso
 
 
 def box(x, confidence=0.8):

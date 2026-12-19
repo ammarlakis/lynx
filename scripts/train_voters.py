@@ -12,8 +12,8 @@ from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.svm import SVC
 from threadpoolctl import threadpool_limits
 
-from fetch_models import MODELS
-from voters import CONTEXTS, Encoders, mono8
+from lynx.voters import CONTEXTS, Encoders, mono8
+from scripts.fetch_models import MODELS
 
 
 def fit(yam, perch, acoustic, y):

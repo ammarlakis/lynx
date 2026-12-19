@@ -20,10 +20,10 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from engine import ROOT, Models, sound, vision
-from motion import timeline
-from movie import encode
-from sequences import summarize
+from lynx.engine import ROOT, Models, sound, vision
+from lynx.motion import timeline
+from lynx.movie import encode
+from lynx.sequences import summarize
 
 WITH_FACE = os.environ.get("LYNX_FACE") == "1"
 WITH_VOTING = os.environ.get("LYNX_VOTING") == "1"
@@ -34,7 +34,7 @@ SECONDS = 600
 MODELS = Models(with_face=WITH_FACE)
 VOTERS = None
 if WITH_VOTING:
-    from voters import Voters
+    from lynx.voters import Voters
 
     VOTERS = Voters(ROOT / "models")
     METHOD += (

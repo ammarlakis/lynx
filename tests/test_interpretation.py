@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from interpretation import RATE, explain, pitch
+from lynx.interpretation import RATE, explain, pitch
 
 
 def note(start, end, duration=1.2):

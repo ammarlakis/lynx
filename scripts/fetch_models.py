@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from urllib.request import urlopen
 
-MODELS = Path(__file__).resolve().parent / "models"
+MODELS = Path(__file__).resolve().parents[1] / "models"
 BASE = {
     "yolox.onnx": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
     "pose.onnx": "https://huggingface.co/JunkyByte/easy_ViTPose/resolve/e83805274e89428969355ec4afffcbc413e79188/onnx/apt36k/vitpose-s-apt36k.onnx",

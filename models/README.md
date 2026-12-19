@@ -1,6 +1,6 @@
 # Model credits
 
-LYNX downloads unmodified weights from upstream sources using [fetch_models.py](../fetch_models.py). [SHA256SUMS](SHA256SUMS) pins the expected files. Each model retains its own terms. The license notices in this directory come from the upstream projects.
+LYNX downloads unmodified weights from upstream sources using [fetch_models.py](../scripts/fetch_models.py). [SHA256SUMS](SHA256SUMS) pins the expected files. Each model retains its own terms. The license notices in this directory come from the upstream projects.
 
 ## Optional facial analysis
 

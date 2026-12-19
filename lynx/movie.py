@@ -10,9 +10,9 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, features
 
-from motion import FPS, between, display_frames
+from lynx.motion import FPS, between, display_frames
 
-ATLAS = json.loads((Path(__file__).parent / "web/model.json").read_text())
+ATLAS = json.loads((Path(__file__).resolve().parents[1] / "web/model.json").read_text())
 BG = (20, 13, 6)
 CARD = (34, 24, 11)
 LINE = (71, 58, 35)

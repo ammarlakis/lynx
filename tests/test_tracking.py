@@ -4,10 +4,10 @@ import unittest
 
 import numpy as np
 
-from motion import bridge
-from sequences import body_context
-from tail import stabilize
-from tracking import (
+from lynx.motion import bridge
+from lynx.sequences import body_context
+from lynx.tail import stabilize
+from lynx.tracking import (
     Tracker,
     anatomy,
     prune_occlusions,

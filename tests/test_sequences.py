@@ -5,9 +5,9 @@ import unittest
 
 import numpy as np
 
-from interpretation import refine_bounds
-from sequences import summarize
-from test_interpretation import face, note
+from lynx.interpretation import refine_bounds
+from lynx.sequences import summarize
+from tests.test_interpretation import face, note
 
 
 def call(t, matched=True):

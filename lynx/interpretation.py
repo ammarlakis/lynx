@@ -6,9 +6,11 @@ from pathlib import Path
 
 import numpy as np
 
-from fusion import assess
+from lynx.fusion import assess
 
-LABELS = json.loads((Path(__file__).parent / "web/model.json").read_text())["labels"]
+LABELS = json.loads(
+    (Path(__file__).resolve().parents[1] / "web/model.json").read_text()
+)["labels"]
 RATE = 16000
 HOP = 320
 WINDOW = 800

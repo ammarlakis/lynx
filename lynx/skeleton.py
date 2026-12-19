@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from numpy.linalg import norm
 
-from tracking import transport, view
+from lynx.tracking import transport, view
 
 
 def face_points(row):

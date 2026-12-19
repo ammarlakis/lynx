@@ -82,7 +82,7 @@ Voting mode can flag an extra sound **for review only** if the mouth closes arou
 
 The JSON field `events[].voting` includes `votes`, the largest matching count in `agreement`, the raw majority in `leader`, the accepted audio comparison in `audioMatch`, and the visual observations, support and caution flags in `visual`. Use `possibleContact` and `reason` for the combined decision. The separate `basis` and bilingual `interpretation` fields account for pitch and repetition when selecting the subtitle.
 
-The first launch fits the fixed model recipes on all 440 isolated training clips and writes `models/voters-v1.npz`. To refit after installation, run `.venv/bin/python train_voters.py` with the training dependencies installed. No user video is used for training. The dataset contains audio only. There is no measured accuracy for the combined visual rules or for interpreting intent in videos.
+The first launch fits the fixed model recipes on all 440 isolated training clips and writes `models/voters-v1.npz`. To refit after installation, run `.venv/bin/python -m scripts.train_voters` with the training dependencies installed. No user video is used for training. The dataset contains audio only. There is no measured accuracy for the combined visual rules or for interpreting intent in videos.
 
 ### Reading a sequence
 

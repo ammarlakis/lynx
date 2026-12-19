@@ -8,16 +8,14 @@ import numpy as np
 import onnxruntime as rt
 from ai_edge_litert.interpreter import Interpreter
 
-import limbs
-import skeleton
-import tail
-from acquisition import locate, unrotate
-from calls import detect_calls
-from tracking import Tracker, prune_occlusions, refine_postures
+from lynx import limbs, skeleton, tail
+from lynx.acquisition import locate, unrotate
+from lynx.calls import detect_calls
+from lynx.tracking import Tracker, prune_occlusions, refine_postures
 
 rt.disable_telemetry_events()
 cv2.setNumThreads(1)
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
 
 

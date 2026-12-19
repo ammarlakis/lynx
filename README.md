@@ -39,14 +39,16 @@ The server listens on the loopback interface. Use trusted recordings on a single
 
 ## Development
 
+The Python application lives in `lynx/` and the browser interface in `web/`. Model setup and training commands live in `scripts/`, with dependency lists in `requirements/`. Run commands from the repository root so Python can discover `tests/` and import the application.
+
 After the first launch, stop the server and run the checks from the project directory.
 
 ```sh
-.venv/bin/python fetch_models.py --check
+.venv/bin/python -m scripts.fetch_models --check
 .venv/bin/python -m unittest -v
 ```
 
-Add `--with-face` to the verification command to check the optional models too. Tests cover tracking, caption rules, model loading and rendering. They do not measure accuracy across cats.
+Add `--with-face` and `--with-voting` to verify the corresponding optional downloads. Tests cover tracking, caption rules, model loading and rendering. They do not measure accuracy across cats.
 
 Contributions are welcome. Include a small synthetic test for changes to tracking or interpretation. Keep personal clips, reports and downloaded weights out of commits.
 

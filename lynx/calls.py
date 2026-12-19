@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from interpretation import RATE, explain, front_facing, pitch, refine_bounds
+from lynx.interpretation import RATE, explain, front_facing, pitch, refine_bounds
 
 
 def runs(indices, gap):

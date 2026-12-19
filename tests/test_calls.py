@@ -4,8 +4,8 @@ import unittest
 
 import numpy as np
 
-from calls import detect_calls
-from test_interpretation import face, note
+from lynx.calls import detect_calls
+from tests.test_interpretation import face, note
 
 
 class TestCallDetection(unittest.TestCase):

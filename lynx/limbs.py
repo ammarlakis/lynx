@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from numpy.linalg import norm
 
-from skeleton import connected
+from lynx.skeleton import connected
 
 # APT-36K legs are ordered shoulder/hip, middle joint, paw.
 LEGS = (5, 8, 11, 14)

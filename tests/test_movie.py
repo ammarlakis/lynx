@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from motion import between, timeline
-from movie import encode
+from lynx.motion import between, timeline
+from lynx.movie import encode
 
 
 def fixture(sequence):

@@ -3,8 +3,8 @@
 import itertools
 from statistics import median
 
-from fusion import dominant
-from interpretation import REPEAT_SECONDS, front_facing
+from lynx.fusion import dominant
+from lynx.interpretation import REPEAT_SECONDS, front_facing
 
 
 def apparent_growth(records, start):

@@ -5,8 +5,8 @@ import unittest
 import cv2
 import numpy as np
 
-from limbs import capture, choose_paths, estimate, limb_peaks, recover_legs, zones
-from motion import timeline
+from lynx.limbs import capture, choose_paths, estimate, limb_peaks, recover_legs, zones
+from lynx.motion import timeline
 
 
 def sample(i, tail=True):

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from calls import runs
-from engine import Models, expression, posture, sound
+from lynx.calls import runs
+from lynx.engine import Models, expression, posture, sound
 
 
 class Tests(unittest.TestCase):

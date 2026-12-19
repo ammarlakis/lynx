@@ -5,8 +5,8 @@ import unittest
 import cv2
 import numpy as np
 
-from skeleton import finish, follow, skeleton_points, torso
-from tracking import view
+from lynx.skeleton import finish, follow, skeleton_points, torso
+from lynx.tracking import view
 
 
 def sample(t):

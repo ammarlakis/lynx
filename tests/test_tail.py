@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from tail import projection, stabilize
+from lynx.tail import projection, stabilize
 
 
 class TestTail(unittest.TestCase):

@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: "3.14"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
-      - run: python -m pip install -r requirements.txt
-      - run: python fetch_models.py
+      - run: python -m pip install -r requirements/base.txt
+      - run: python -m scripts.fetch_models
       - run: python -m unittest -v

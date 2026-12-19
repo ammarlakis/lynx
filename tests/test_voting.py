@@ -6,12 +6,12 @@ from unittest.mock import Mock
 
 import numpy as np
 
-from calls import detect_calls
-from engine import MODELS
-from interpretation import LABELS, explain
-from sequences import summarize
-from test_interpretation import event, face, note
-from voters import CONTEXTS, Voters, mono8, spectral, tree_scores
+from lynx.calls import detect_calls
+from lynx.engine import MODELS
+from lynx.interpretation import LABELS, explain
+from lynx.sequences import summarize
+from lynx.voters import CONTEXTS, Voters, mono8, spectral, tree_scores
+from tests.test_interpretation import event, face, note
 
 BRUSH, FOOD, ALONE = CONTEXTS
 
